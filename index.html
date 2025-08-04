@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draw Sprite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Draw Sprite</h1>
+            <p>Draw your masterpiece and mint it as an NFT on Irys</p>
+        </header>
+        
+        <div class="drawing-area">
+            <div class="toolbar">
+                <div class="tool-group">
+                    <label for="brushSize">Brush Size:</label>
+                    <input type="range" id="brushSize" min="1" max="50" value="5">
+                    <span id="brushSizeValue">5</span>
+                </div>
+                
+                <div class="tool-group">
+                    <label for="colorPicker">Color:</label>
+                    <input type="color" id="colorPicker" value="#000000">
+                </div>
+                
+                <div class="tool-group">
+                    <button id="eraserBtn" class="btn btn-tool" title="Eraser">🧽</button>
+                    <button id="brushBtn" class="btn btn-tool active" title="Brush">🖌️</button>
+                    <button id="sprayBtn" class="btn btn-tool" title="Spray">💨</button>
+                    <button id="paintBtn" class="btn btn-tool" title="Paint Bucket">🪣</button>
+                    <button id="lineBtn" class="btn btn-tool" title="Line">📏</button>
+                    <button id="rectBtn" class="btn btn-tool" title="Rectangle">⬜</button>
+                    <button id="circleBtn" class="btn btn-tool" title="Circle">⭕</button>
+                    <button id="triangleBtn" class="btn btn-tool" title="Triangle">🔺</button>
+                </div>
+                
+                <div class="tool-group">
+                    <button id="undoBtn" class="btn btn-secondary" title="Undo">↶</button>
+                    <button id="redoBtn" class="btn btn-secondary" title="Redo">↷</button>
+                    <button id="clearCanvas" class="btn btn-secondary">Clear</button>
+                    <button id="downloadImage" class="btn btn-secondary">Download</button>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="drawingCanvas" width="800" height="600"></canvas>
+            </div>
+            
+                    <div class="mint-section">
+            <button id="mintNFT" class="btn btn-primary">Save as NFT</button>
+            <div id="mintStatus" class="status-message"></div>
+        </div>
+        
+        <!-- Wallet Integration -->
+        <div class="wallet-section">
+            <button id="addNetworkBtn" class="add-network-button" title="Add Irys Testnet to MetaMask">🌐</button>
+            <button id="connectWalletBtn" class="btn btn-wallet" style="display: none;">🦊 Connect MetaMask</button>
+            <div id="walletStatus" class="wallet-status"></div>
+            
+            <!-- NFT Contract Info -->
+            <div class="contract-info">
+                <h4>🎨 Your NFTs</h4>
+                <p><strong>Your NFTs:</strong> <span id="nftBalance">-</span></p>
+                <div class="contract-buttons">
+                    <button id="checkBalanceBtn" class="btn btn-secondary">Check Balance</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wallet Footer -->
+        <div class="wallet-footer-connect">
+            <div class="wallet-info">
+                <span id="walletAddress">Connect Wallet to Mint NFTs</span>
+                <button id="footerConnectBtn" class="btn btn-wallet-small">🔗 Connect Wallet</button>
+            </div>
+        </div>
+        </div>
+        
+        <div class="info-panel">
+            <h3>How to use:</h3>
+            <ul>
+                <li>Draw on the canvas using your mouse or touch</li>
+                <li>Press download to download png file</li>
+                <li>Click "Save as NFT" to mint your drawing on Irys</li>
+                <li>Your NFT will be permanently stored on Irys</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script>
+        // Try multiple CDN sources for Irys SDK
+        function loadIrysSDK() {
+            const sources = [
+                'https://unpkg.com/@irys/sdk@0.1.0/dist/webIrys.umd.js',
+                'https://cdn.jsdelivr.net/npm/@irys/sdk@0.1.0/dist/webIrys.umd.js',
+                'https://unpkg.com/@irys/sdk@latest/dist/webIrys.umd.js'
+            ];
+            
+            let loaded = false;
+            
+            sources.forEach((src, index) => {
+                if (!loaded) {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = () => {
+                        console.log(`Irys SDK loaded from: ${src}`);
+                        loaded = true;
+                    };
+                    script.onerror = () => {
+                        console.warn(`Failed to load Irys SDK from: ${src}`);
+                        if (index === sources.length - 1) {
+                            console.error('All Irys SDK sources failed to load');
+                        }
+                    };
+                    document.head.appendChild(script);
+                }
+            });
+        }
+        
+        // Load Irys SDK
+        loadIrysSDK();
+        
+        // Verify ethers loaded
+        if (typeof ethers !== 'undefined') {
+            console.log('Ethers library loaded successfully');
+        } else {
+            console.error('Ethers library failed to load');
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,23 @@
+{
+  "name": "drawing-board-nft-creator",
+  "version": "1.0.0",
+  "description": "Drawing board application with NFT minting on Irys network",
+  "main": "script.js",
+  "scripts": {
+    "start": "python server.py",
+    "dev": "python server.py"
+  },
+  "dependencies": {
+    "@irys/sdk": "^0.1.0",
+    "ethers": "^5.7.2"
+  },
+  "keywords": [
+    "irys",
+    "nft",
+    "drawing",
+    "blockchain",
+    "arweave"
+  ],
+  "author": "Drawing Board Creator",
+  "license": "MIT"
+} 
